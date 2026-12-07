@@ -48,6 +48,3 @@ secrets.json
 Thumbs.db
 Desktop.ini
 .DS_Store
-
-# Claude-ren app-ak gordetako fitxategiak (ez dira proiektuarenak)
-Claude outputs/

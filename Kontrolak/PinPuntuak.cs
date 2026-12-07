@@ -44,18 +44,18 @@ namespace TPV.Kontrolak
                 var r = new RectangleF(x + i * (d + tartea), y, d, d);
                 if (_modua == PuntuModua.Errorea)
                 {
-                    using var b = new SolidBrush(Koloreak.Errorea);
+                    using var b = new SolidBrush(Koloreak.Granada);
                     g.FillEllipse(b, r);
                 }
                 else if (_modua == PuntuModua.Normala && i < _beteak)
                 {
-                    using var b = new SolidBrush(Koloreak.TestuNagusia);
+                    using var b = new SolidBrush(Koloreak.Espresso);
                     g.FillEllipse(b, r);
                 }
                 else
                 {
                     r.Inflate(-lodiera / 2f, -lodiera / 2f);
-                    using var p = new Pen(_modua == PuntuModua.Desgaitua ? Koloreak.Ertza : Koloreak.TestuBigarrena, lodiera);
+                    using var p = new Pen(_modua == PuntuModua.Desgaitua ? Koloreak.Harea : Koloreak.Txigortua, lodiera);
                     g.DrawEllipse(p, r);
                 }
             }

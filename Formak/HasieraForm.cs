@@ -16,30 +16,31 @@ namespace TPV.Formak
 
         private readonly Timer _jarduera = new() { Interval = 5000 };
 
-        private readonly Panel _goikoBarra = new() { BackColor = Koloreak.TestuNagusia };
+        private readonly Panel _goikoBarra = new() { BackColor = Koloreak.Espresso };
         private readonly LogoKontrola _logo = new()
         {
-            BackColor = Koloreak.TestuNagusia, Kolorea = Koloreak.Fondoa,
-            IkonoKolorea = Color.FromArgb(0xF2, 0xB8, 0x4B), AzpiKolorea = Color.FromArgb(0xA8, 0x96, 0x8A)
+            // Hondo ilunean logoa alderantziz: zirkulua Krema, testua Espresso
+            BackColor = Koloreak.Espresso, Kolorea = Koloreak.Krema,
+            IkonoKolorea = Koloreak.Espresso, AzpiKolorea = Koloreak.Krema
         };
-        private readonly TestuKontrola _langilea = new() { BackColor = Koloreak.TestuNagusia, Kolorea = Koloreak.Fondoa, Lodia = true, Lerrokatzea = StringAlignment.Far };
+        private readonly TestuKontrola _langilea = new() { BackColor = Koloreak.Espresso, Kolorea = Koloreak.Krema, Lodia = true, Lerrokatzea = StringAlignment.Far };
         private readonly BotoiBorobildua _saioaItxi = new()
         {
-            Testua = "Saioa itxi", Ikonoa = Letrak.IkAtzera, BackColor = Koloreak.TestuNagusia,
-            Betegarria = Koloreak.TestuNagusia, BetegarriSakatua = Koloreak.TestuBigarrena,
-            TestuKolorea = Koloreak.Fondoa, ErtzKolorea = Koloreak.Fondoa
+            Testua = "Saioa itxi", Ikonoa = Letrak.IkAtzera, BackColor = Koloreak.Espresso,
+            Betegarria = Koloreak.Espresso, BetegarriSakatua = Koloreak.Txigortua,
+            TestuKolorea = Koloreak.Krema, TestuSakatua = Koloreak.Krema, ErtzKolorea = Koloreak.Krema
         };
-        private readonly TestuKontrola _ongiEtorri = new() { Mota = LetraMota.Titulua, Lodia = true, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Azalera };
+        private readonly TestuKontrola _ongiEtorri = new() { Mota = LetraMota.Titulua, Lodia = true, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Oloa };
         private readonly TestuKontrola _oharra = new()
         {
-            Kolorea = Koloreak.TestuBigarrena, Lerrokatzea = StringAlignment.Center, LerroAnitz = true, BackColor = Koloreak.Azalera,
+            Kolorea = Koloreak.Txigortua, Lerrokatzea = StringAlignment.Center, LerroAnitz = true, BackColor = Koloreak.Oloa,
             Testua = "Login zuzena. Hasiera pantaila (mahaien planoa) hurrengo pausoan egingo da."
         };
 
         public HasieraForm()
         {
             Text = "Kikara TPV · Hasiera";
-            BackColor = Koloreak.Azalera;
+            BackColor = Koloreak.Oloa; // Figma: Hasiera pantailaren hondoa
             AutoScaleMode = AutoScaleMode.None;
             DoubleBuffered = true;
             MinimumSize = new Size(480, 560);
@@ -73,11 +74,11 @@ namespace TPV.Formak
             bool estua = W < 1100;
             if (estua) s = Math.Clamp(W / 1000f, 0.5f, 1.4f);
 
-            int barraH = (int)(88 * s);
+            int barraH = (int)(142 * s); // Figma: Goiko barra 142 px
             int pad = (int)(24 * s);
             _goikoBarra.Bounds = new Rectangle(0, 0, W, barraH);
-            _logo.Bounds = new Rectangle(pad, (int)(14 * s), (int)(300 * s), (int)(60 * s));
-            int botoiW = (int)(200 * s), botoiH = (int)(64 * s);
+            _logo.Bounds = new Rectangle(pad, (barraH - (int)(72 * s)) / 2, (int)(260 * s), (int)(72 * s));
+            int botoiW = (int)(165 * s), botoiH = (int)(64 * s);
             _saioaItxi.Bounds = new Rectangle(W - pad - botoiW, (barraH - botoiH) / 2, botoiW, botoiH);
             _langilea.Bounds = new Rectangle(_logo.Right + pad, 0, Math.Max(0, _saioaItxi.Left - _logo.Right - 2 * pad), barraH);
             _langilea.Tamaina = 20f * s;

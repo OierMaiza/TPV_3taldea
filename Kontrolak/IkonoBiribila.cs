@@ -8,8 +8,8 @@ namespace TPV.Kontrolak
         private Font? _letra;
 
         public string Ikonoa { get; set; } = Letrak.IkAtzera;
-        public Color Betegarria { get; set; } = Koloreak.Azalera;
-        public Color IkonoKolorea { get; set; } = Koloreak.Azentua;
+        public Color Betegarria { get; set; } = Koloreak.Oloa;
+        public Color IkonoKolorea { get; set; } = Koloreak.Kanela;
 
         protected override void Marraztu(Graphics g)
         {

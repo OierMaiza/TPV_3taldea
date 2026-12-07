@@ -2,43 +2,40 @@ using TPV.Diseinua;
 
 namespace TPV.Kontrolak
 {
-    /// <summary>Kikara logoa: kikara ikonoa + "Kikara" (Fraunces) + "kafetegia". Altueraren arabera eskalatzen da.</summary>
+    /// <summary>
+    /// Kikara logoa (estilo-gida V2, behin-behinekoa): zirkulu bat "Kikara" testuarekin (Fraunces Bold)
+    /// eta ondoan "kafetegia". Altueraren arabera eskalatzen da.
+    /// Hondo argian: zirkulua Espresso eta testua Krema. Hondo ilunean (goiko barra): alderantziz.
+    /// </summary>
     public class LogoKontrola : OinarriKontrola
     {
         private Font? _izena, _azpia;
 
-        public Color Kolorea { get; set; } = Koloreak.TestuNagusia;
-        public Color IkonoKolorea { get; set; } = Koloreak.Azentua;
-        public Color AzpiKolorea { get; set; } = Koloreak.TestuBigarrena;
+        /// <summary>Zirkuluaren kolorea.</summary>
+        public Color Kolorea { get; set; } = Koloreak.Espresso;
+        /// <summary>Zirkulu barruko "Kikara" testuaren kolorea.</summary>
+        public Color IkonoKolorea { get; set; } = Koloreak.Krema;
+        /// <summary>"kafetegia" testuaren kolorea.</summary>
+        public Color AzpiKolorea { get; set; } = Koloreak.Espresso;
+
+        public LogoKontrola()
+        {
+            AccessibleName = "Kikara kafetegia";
+        }
 
         protected override void Marraztu(Graphics g)
         {
             g.Clear(BackColor);
             float h = Height;
-            float ik = h * 0.75f;
-            KikaraMarraztu(g, new RectangleF(0, (h - ik) / 2f, ik, ik));
+            var zirkulua = new RectangleF(0, 0, h, h);
+            using (var b = new SolidBrush(Kolorea)) g.FillEllipse(b, zirkulua);
 
-            var izenLetra = LetraEguneratu(ref _izena, LetraMota.Titulua, h * 0.72f, true);
-            float x = ik + h * 0.22f;
-            float izenZabalera = g.MeasureString("Kikara", izenLetra).Width;
-            Marrazkia.Testua(g, "Kikara", izenLetra, Kolorea, new RectangleF(x, 0, izenZabalera + 4, h), StringAlignment.Near);
-            Marrazkia.Testua(g, "kafetegia", LetraEguneratu(ref _azpia, LetraMota.Testua, h * 0.32f, false), AzpiKolorea,
-                new RectangleF(x + izenZabalera, h * 0.08f, Math.Max(0, Width - x - izenZabalera), h), StringAlignment.Near);
-        }
+            var izenLetra = LetraEguneratu(ref _izena, LetraMota.Titulua, h * 0.23f, true);
+            Marrazkia.Testua(g, "Kikara", izenLetra, IkonoKolorea, zirkulua);
 
-        private void KikaraMarraztu(Graphics g, RectangleF r)
-        {
-            float lodiera = Math.Max(1.5f, r.Width * 0.08f);
-            using var p = new Pen(IkonoKolorea, lodiera) { StartCap = System.Drawing.Drawing2D.LineCap.Round, EndCap = System.Drawing.Drawing2D.LineCap.Round };
-            float u = r.Width / 24f;
-            // kikararen gorputza
-            var gorputza = new RectangleF(r.X + 3 * u, r.Y + 8 * u, 14 * u, 13 * u);
-            using (var bidea = Marrazkia.Borobildua(gorputza, 4 * u)) g.DrawPath(p, bidea);
-            // heldulekua
-            g.DrawArc(p, r.X + 14 * u, r.Y + 9 * u, 7 * u, 7 * u, -90, 180);
-            // lurruna
-            foreach (float x in new[] { 6f, 10f, 14f })
-                g.DrawLine(p, r.X + x * u, r.Y + 2 * u, r.X + x * u, r.Y + 4 * u);
+            float x = h + h * 0.24f;
+            Marrazkia.Testua(g, "kafetegia", LetraEguneratu(ref _azpia, LetraMota.Azpititulua, h * 0.42f, true), AzpiKolorea,
+                new RectangleF(x, 0, Math.Max(0, Width - x), h), StringAlignment.Near);
         }
 
         protected override void Dispose(bool disposing)

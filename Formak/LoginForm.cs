@@ -50,43 +50,46 @@ namespace TPV.Formak
 
         // Goiburua
         private readonly LogoKontrola _logo = new();
-        private readonly TestuKontrola _data = new() { Ikonoa = Letrak.IkErlojua, Kolorea = Koloreak.TestuBigarrena, Lodia = true, Lerrokatzea = StringAlignment.Far };
+        private readonly TestuKontrola _data = new() { Ikonoa = Letrak.IkErlojua, Kolorea = Koloreak.Txigortua, Lodia = true, Lerrokatzea = StringAlignment.Far };
         private readonly TestuKontrola _izenburua = new() { Mota = LetraMota.Titulua, Lodia = true, Testua = "Kaixo! Nor zara?" };
-        private readonly TestuKontrola _azpititulua = new() { Kolorea = Koloreak.TestuBigarrena, Testua = "Ukitu zure izena saioa hasteko." };
+        private readonly TestuKontrola _azpititulua = new() { Kolorea = Koloreak.Txigortua, Testua = "Ukitu zure izena saioa hasteko." };
+
+        // Langileak ezin badira kargatu (APIa itzalita, endpoint-ik ez...)
+        private readonly TestuKontrola _kargaErrorea = new() { Kolorea = Koloreak.Granada, Lodia = true, LerroAnitz = true, Visible = false };
+        private readonly BotoiBorobildua _berrizBotoia = new() { Testua = "Saiatu berriro", Ikonoa = Letrak.IkAurrera, Visible = false };
+        private bool _kargatzenLangileak;
 
         // PIN panela
-        private readonly BorobilduPanela _pinPanela = new() { Betegarria = Koloreak.Zuria, ErtzKolorea = Koloreak.Ertza, BackColor = Koloreak.Zuria };
-        private readonly IkonoBiribila _hutsikIkonoa = new() { BackColor = Koloreak.Zuria };
-        private readonly TestuKontrola _hutsikTitulua = new() { Mota = LetraMota.Titulua, Lodia = true, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Zuria, Testua = "Aukeratu zure izena" };
-        private readonly TestuKontrola _hutsikTestua = new() { Kolorea = Koloreak.TestuBigarrena, Lerrokatzea = StringAlignment.Center, LerroAnitz = true, BackColor = Koloreak.Zuria };
-        private readonly LangileGoiburua _goiburua = new() { BackColor = Koloreak.Zuria };
-        private readonly PinPuntuak _puntuak = new() { BackColor = Koloreak.Zuria };
-        private readonly MezuKutxa _mezua = new() { BackColor = Koloreak.Zuria };
+        private readonly BorobilduPanela _pinPanela = new() { Betegarria = Koloreak.Oloa, ErtzKolorea = Koloreak.Harea, BackColor = Koloreak.Oloa };
+        private readonly IkonoBiribila _hutsikIkonoa = new() { Betegarria = Koloreak.Harea, BackColor = Koloreak.Oloa };
+        private readonly TestuKontrola _hutsikTitulua = new() { Mota = LetraMota.Azpititulua, Lodia = true, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Oloa, Testua = "Aukeratu zure izena" };
+        private readonly TestuKontrola _hutsikTestua = new() { Kolorea = Koloreak.Txigortua, Lerrokatzea = StringAlignment.Center, LerroAnitz = true, BackColor = Koloreak.Oloa };
+        private readonly LangileGoiburua _goiburua = new() { BackColor = Koloreak.Oloa };
+        private readonly PinPuntuak _puntuak = new() { BackColor = Koloreak.Oloa };
+        private readonly MezuKutxa _mezua = new() { BackColor = Koloreak.Oloa };
         private readonly List<Tekla> _teklak = new();
-        private readonly IkonoBiribila _ondoIkonoa = new() { Ikonoa = Letrak.IkOndo, Betegarria = Koloreak.Arrakasta, IkonoKolorea = Koloreak.Zuria, BackColor = Koloreak.Zuria };
-        private readonly TestuKontrola _ondoTitulua = new() { Mota = LetraMota.Titulua, Lodia = true, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Zuria };
-        private readonly TestuKontrola _ondoTestua = new() { Kolorea = Koloreak.TestuBigarrena, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Zuria };
-        private readonly BotoiBorobildua _adosBotoia = new() { Testua = "Ados", BackColor = Koloreak.Zuria };
+        private readonly IkonoBiribila _ondoIkonoa = new() { Ikonoa = Letrak.IkOndo, Betegarria = Koloreak.Salbia, IkonoKolorea = Koloreak.Zuria, BackColor = Koloreak.Oloa };
+        private readonly TestuKontrola _ondoTitulua = new() { Mota = LetraMota.Azpititulua, Lodia = true, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Oloa };
+        private readonly TestuKontrola _ondoTestua = new() { Kolorea = Koloreak.Txigortua, Lerrokatzea = StringAlignment.Center, BackColor = Koloreak.Oloa };
+        private readonly BotoiBorobildua _adosBotoia = new() { Testua = "Ados", BackColor = Koloreak.Oloa };
 
         // Fitxaketa
-        private readonly BorobilduPanela _fitxPanela = new() { Betegarria = Koloreak.Azalera, ErtzLodiera = 0f, BackColor = Koloreak.Azalera };
-        private readonly TestuKontrola _fitxTitulua = new() { Mota = LetraMota.Titulua, Lodia = true, Testua = "Fitxaketa", BackColor = Koloreak.Azalera };
-        private readonly TestuKontrola _fitxTestua = new() { Kolorea = Koloreak.TestuBigarrena, BackColor = Koloreak.Azalera };
+        private readonly BorobilduPanela _fitxPanela = new() { Betegarria = Koloreak.Oloa, ErtzLodiera = 0f, BackColor = Koloreak.Oloa };
+        private readonly TestuKontrola _fitxTitulua = new() { Mota = LetraMota.Azpititulua, Lodia = true, Testua = "Fitxaketa", BackColor = Koloreak.Oloa };
+        private readonly TestuKontrola _fitxTestua = new() { Kolorea = Koloreak.Txigortua, BackColor = Koloreak.Oloa };
         private readonly BotoiBorobildua _sarreraBotoia = new()
         {
-            Testua = "Sarrera", Ikonoa = Letrak.IkAurrera, Betegarria = Koloreak.Arrakasta,
-            BetegarriSakatua = Koloreak.ArrakastaSakatua, BackColor = Koloreak.Azalera
+            Testua = "Sarrera", Ikonoa = Letrak.IkAurrera, Estiloa = BotoiEstiloa.Arrakasta, BackColor = Koloreak.Oloa
         };
         private readonly BotoiBorobildua _irteeraBotoia = new()
         {
-            Testua = "Irteera", Ikonoa = Letrak.IkAtzera, Betegarria = Koloreak.Zuria, BetegarriSakatua = Koloreak.Azalera,
-            TestuKolorea = Koloreak.TestuNagusia, ErtzKolorea = Koloreak.TestuNagusia, BackColor = Koloreak.Azalera
+            Testua = "Irteera", Ikonoa = Letrak.IkAtzera, Estiloa = BotoiEstiloa.Bigarrena, BackColor = Koloreak.Oloa
         };
 
         public LoginForm()
         {
             Text = "Kikara TPV · Saioa hasi";
-            BackColor = Koloreak.Fondoa;
+            BackColor = Koloreak.Krema;
             AutoScaleMode = AutoScaleMode.None;
             DoubleBuffered = true;
             KeyPreview = true;
@@ -95,7 +98,8 @@ namespace TPV.Formak
             Size = new Size(1280, 760);
             WindowState = FormWindowState.Maximized;
 
-            Controls.AddRange(new Control[] { _logo, _data, _izenburua, _azpititulua, _pinPanela, _fitxPanela });
+            Controls.AddRange(new Control[] { _logo, _data, _izenburua, _azpititulua, _kargaErrorea, _berrizBotoia, _pinPanela, _fitxPanela });
+            _berrizBotoia.Click += async (_, _) => await LangileakKargatuAsync();
 
             _pinPanela.Controls.AddRange(new Control[] { _hutsikIkonoa, _hutsikTitulua, _hutsikTestua, _goiburua, _puntuak, _mezua, _ondoIkonoa, _ondoTitulua, _ondoTestua, _adosBotoia });
             foreach (var balioa in new[] { "1", "2", "3", "4", "5", "6", "7", "8", "9" })
@@ -105,7 +109,7 @@ namespace TPV.Formak
             _teklak.Add(new Tekla(TeklaMota.Ok));
             foreach (var tekla in _teklak)
             {
-                tekla.BackColor = Koloreak.Zuria;
+                tekla.BackColor = Koloreak.Oloa;
                 tekla.Click += Tekla_Click;
                 _pinPanela.Controls.Add(tekla);
             }
@@ -129,12 +133,27 @@ namespace TPV.Formak
         protected override async void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            _azpititulua.Testua = "Langileak kargatzen…";
             _erlojua.Start();
+            await LangileakKargatuAsync();
+        }
 
-            var langileak = await _api.LangileakLortuAsync();
-            TxartelakSortu(langileak);
-            _azpititulua.Testua = "Ukitu zure izena saioa hasteko.";
+        /// <summary>Langileak datu-basetik (APIaren bidez) kargatzen ditu eta txartelak sortzen ditu.</summary>
+        private async Task LangileakKargatuAsync()
+        {
+            if (_kargatzenLangileak) return;
+            _kargatzenLangileak = true;
+            _berrizBotoia.Enabled = false;
+            _azpititulua.Testua = "Langileak kargatzen…";
+
+            var emaitza = await _api.LangileakLortuAsync();
+
+            Berrezarri();
+            TxartelakSortu(emaitza.Langileak);
+            _kargaErrorea.Testua = emaitza.Errorea ?? string.Empty;
+            _kargaErrorea.Visible = _berrizBotoia.Visible = !emaitza.Ondo;
+            _berrizBotoia.Enabled = true;
+            _azpititulua.Testua = emaitza.Ondo ? "Ukitu zure izena saioa hasteko." : "Ezin izan dira langileak kargatu.";
+            _kargatzenLangileak = false;
             Diseinatu();
         }
 
@@ -165,7 +184,7 @@ namespace TPV.Formak
 
             foreach (var langilea in langileak)
             {
-                var txartela = new LangileTxartela(langilea) { BackColor = Koloreak.Fondoa };
+                var txartela = new LangileTxartela(langilea) { BackColor = Koloreak.Krema };
                 txartela.Click += (_, _) => LangileaAukeratu(langilea);
                 _txartelak.Add(txartela);
                 Controls.Add(txartela);
@@ -246,7 +265,7 @@ namespace TPV.Formak
 
             if (_pin.Length < PinPuntuak.Luzera)
             {
-                MezuaErakutsi(Letrak.IkAbisua, "PIN-ak 4 digitu izan behar ditu.");
+                MezuaErakutsi(Letrak.IkAbisua, "PIN-a osatu gabe dago.", "Sartu 4 digitu eta sakatu OK.");
                 Dardaratu();
                 return;
             }
@@ -461,29 +480,34 @@ namespace TPV.Formak
             _ox = (W - CW * _s) / 2f;
             _oy = (H - CH * _s) / 2f;
 
-            _logo.Bounds = R(64, 44, 420, 64);
+            _logo.Bounds = R(64, 20, 480, 100);
             _data.Bounds = R(1856 - 700, 52, 700, 44);
             _data.Tamaina = 22f * _s;
-            _izenburua.Bounds = R(120, 158, 880, 74);
+            _izenburua.Bounds = R(120, 170, 880, 74);
             _izenburua.Tamaina = 52f * _s;
-            _azpititulua.Bounds = R(120, 232, 880, 36);
+            _azpititulua.Bounds = R(120, 244, 880, 36);
             _azpititulua.Tamaina = 22f * _s;
 
             // Langile txartelak: 2 zutabe; asko badira, txartelak txikiagotzen dira
             const int zutabeak = 2;
-            const float tartea = 32f, goian = 296f, behean = 884f, zabalera = 300f;
+            const float tartea = 32f, goian = 308f, behean = 896f, zabalera = 300f;
             int errenkadak = Math.Max(1, (_txartelak.Count + zutabeak - 1) / zutabeak);
             float altuera = Math.Min(212f, (behean - goian - (errenkadak - 1) * tartea) / errenkadak);
             for (int i = 0; i < _txartelak.Count; i++)
                 _txartelak[i].Bounds = R(120 + (i % zutabeak) * (zabalera + tartea), goian + (i / zutabeak) * (altuera + tartea), zabalera, altuera);
 
-            _panelW = 760f; _panelH = 780f;
-            _pinPanela.Bounds = R(1040, 110, _panelW, _panelH);
-            _pinPanela.Erradioa = 32f * _s;
+            _kargaErrorea.Bounds = R(120, goian, 880, 90);
+            _kargaErrorea.Tamaina = 20f * _s;
+            _kargaErrorea.LerroAnitz = true;
+            _berrizBotoia.Bounds = R(120, goian + 110, 320, 72);
+
+            _panelW = 760f; _panelH = 772f;
+            _pinPanela.Bounds = R(1040, 124, _panelW, _panelH);
+            _pinPanela.Erradioa = 12f * _s; // gida: txartelak 12 px
 
             const float fw = 1680f;
             _fitxPanela.Bounds = R(120, 920, fw, 128);
-            _fitxPanela.Erradioa = 24f * _s;
+            _fitxPanela.Erradioa = 12f * _s;
             _fitxTitulua.Bounds = RL(32, 22, 700, 46);
             _fitxTitulua.Tamaina = 30f * _s;
             _fitxTestua.Bounds = RL(32, 70, 820, 34);
@@ -515,7 +539,7 @@ namespace TPV.Formak
             _ox = (W - CW * _s) / 2f;
             _oy = Math.Max(0f, (H - CH * _s) / 2f);
 
-            _logo.Bounds = R(ezker, 28, 380, 56);
+            _logo.Bounds = R(ezker, 16, 400, 80);
             _data.Bounds = R(440, 36, 520, 40);
             _data.Tamaina = 19f * _s;
             _izenburua.Bounds = R(ezker, 102, eduki, 66);
@@ -526,11 +550,16 @@ namespace TPV.Formak
             for (int i = 0; i < _txartelak.Count; i++)
                 _txartelak[i].Bounds = R(ezker + (i % zutabeak) * (zabalera + tartea), goian + (i / zutabeak) * (altuera + tartea), zabalera, altuera);
 
+            _kargaErrorea.Bounds = R(ezker, goian, eduki, 80);
+            _kargaErrorea.Tamaina = 18f * _s;
+            _kargaErrorea.LerroAnitz = true;
+            _berrizBotoia.Bounds = R(ezker, goian + 92, 300, 64);
+
             _pinPanela.Bounds = R(ezker, panelGoian, _panelW, _panelH);
-            _pinPanela.Erradioa = 28f * _s;
+            _pinPanela.Erradioa = 12f * _s;
 
             _fitxPanela.Bounds = R(ezker, fitxGoian, eduki, fitxAltuera);
-            _fitxPanela.Erradioa = 22f * _s;
+            _fitxPanela.Erradioa = 12f * _s;
             _fitxTitulua.Bounds = RL(28, 20, 360, 44);
             _fitxTitulua.Tamaina = 28f * _s;
             _fitxTestua.Bounds = RL(28, 64, 360, 32);

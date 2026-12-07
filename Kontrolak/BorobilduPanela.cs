@@ -6,7 +6,7 @@ namespace TPV.Kontrolak
     public class BorobilduPanela : Panel
     {
         private Color _betegarria = Koloreak.Zuria;
-        private Color _ertzKolorea = Koloreak.Ertza;
+        private Color _ertzKolorea = Koloreak.Harea;
         private float _ertzLodiera = 2f;
         private float _erradioa = 24f;
 
@@ -23,7 +23,7 @@ namespace TPV.Kontrolak
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
-            e.Graphics.Clear(Parent?.BackColor ?? Koloreak.Fondoa);
+            e.Graphics.Clear(Parent?.BackColor ?? Koloreak.Krema);
             Marrazkia.Prestatu(e.Graphics);
             Marrazkia.Laukia(e.Graphics, new RectangleF(0, 0, Width, Height), _erradioa, _betegarria, _ertzKolorea, _ertzLodiera);
         }

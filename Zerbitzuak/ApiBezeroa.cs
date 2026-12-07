@@ -47,7 +47,7 @@ namespace TPV.Zerbitzuak
                     HttpStatusCode.Unauthorized => LoginEmaitza.PinOkerra(errorea?.Message),
                     HttpStatusCode.Forbidden => LoginEmaitza.Blokeatuta(errorea?.Message),
                     HttpStatusCode.BadRequest => LoginEmaitza.Akatsa(errorea?.Message ?? "Datuak ez dira egokiak."),
-                    _ => LoginEmaitza.Akatsa(errorea?.Message ?? $"Zerbitzariko errorea ({(int)erantzuna.StatusCode}).")
+                    _ => LoginEmaitza.Akatsa(errorea?.Message ?? "Zerbitzarian arazo bat egon da. Saiatu berriro geroago.")
                 };
             }
             catch (HttpRequestException)
@@ -65,33 +65,41 @@ namespace TPV.Zerbitzuak
         }
 
         /// <summary>
-        /// GET api/langileak → langile aktiboen zerrenda.
-        /// APIak endpoint hori ez badu oraindik, behin-behineko zerrenda itzultzen du.
+        /// GET api/langileak → datu-baseko langile aktiboak (APIak NHibernate bidez irakurtzen ditu).
         /// </summary>
-        public async Task<List<LangileaDto>> LangileakLortuAsync(CancellationToken ct = default)
+        public async Task<LangileakEmaitza> LangileakLortuAsync(CancellationToken ct = default)
         {
             try
             {
                 using var erantzuna = await _http.GetAsync(ApiKonfigurazioa.LangileakBidea, ct);
+
                 if (erantzuna.IsSuccessStatusCode)
                 {
                     var datuak = await erantzuna.Content.ReadFromJsonAsync<ApiResponse<LangileaDto>>(JsonAukerak, ct);
-                    if (datuak?.DataList is { Count: > 0 } zerrenda)
-                        return zerrenda;
+                    var zerrenda = datuak?.DataList ?? new List<LangileaDto>();
+                    return zerrenda.Count > 0
+                        ? LangileakEmaitza.Zuzena(zerrenda)
+                        : LangileakEmaitza.Akatsa("Ez dago langile aktiborik datu-basean.");
                 }
-            }
-            catch (HttpRequestException) { }
-            catch (TaskCanceledException) when (!ct.IsCancellationRequested) { }
-            catch (JsonException) { }
 
-            return ApiKonfigurazioa.BehinBehinekoLangileak
-                .Select((l, i) => new LangileaDto
-                {
-                    Id = i + 1,
-                    Izena = l.Izena,
-                    Rola = l.Admin ? "Administratzailea" : "Langilea"
-                })
-                .ToList();
+                if (erantzuna.StatusCode == HttpStatusCode.NotFound)
+                    return LangileakEmaitza.Akatsa("APIak ez du langileen zerrendarik ematen. Gehitu GET api/langileak endpoint-a.");
+
+                var errorea = await ErroreaIrakurriAsync(erantzuna, ct);
+                return LangileakEmaitza.Akatsa(errorea?.Message ?? "Zerbitzarian arazo bat egon da. Saiatu berriro geroago.");
+            }
+            catch (HttpRequestException)
+            {
+                return LangileakEmaitza.Akatsa("Ezin da zerbitzariarekin konektatu. Egiaztatu APIa martxan dagoela.");
+            }
+            catch (TaskCanceledException) when (!ct.IsCancellationRequested)
+            {
+                return LangileakEmaitza.Akatsa("Zerbitzariak ez du garaiz erantzun. Saiatu berriro.");
+            }
+            catch (JsonException)
+            {
+                return LangileakEmaitza.Akatsa("Zerbitzariaren erantzuna ez da ulertu.");
+            }
         }
 
         private static async Task<ApiError?> ErroreaIrakurriAsync(HttpResponseMessage erantzuna, CancellationToken ct)

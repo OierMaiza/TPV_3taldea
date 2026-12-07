@@ -17,7 +17,7 @@ namespace TPV.Kontrolak
 
         public LetraMota Mota { get; set; } = LetraMota.Testua;
         public bool Lodia { get; set; }
-        public Color Kolorea { get; set; } = Koloreak.TestuNagusia;
+        public Color Kolorea { get; set; } = Koloreak.Espresso;
         public StringAlignment Lerrokatzea { get; set; } = StringAlignment.Near;
         public bool LerroAnitz { get; set; }
 
