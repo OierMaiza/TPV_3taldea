@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -10,9 +11,13 @@ namespace TPV.Kontrolak
     {
         private Font? _lodia, _arrunta, _ikonoa;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Ikonoa { get; set; } = Letrak.IkAbisua;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Lerroa1 { get; set; } = string.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string? Lerroa2 { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public float Eskala { get; set; } = 1f;
 
         public void Ezarri(string ikonoa, string lerroa1, string? lerroa2 = null)

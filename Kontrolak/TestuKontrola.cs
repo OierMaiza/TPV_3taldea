@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -15,21 +16,29 @@ namespace TPV.Kontrolak
             TabStop = false;
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public LetraMota Mota { get; set; } = LetraMota.Testua;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Lodia { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color Kolorea { get; set; } = Koloreak.Espresso;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public StringAlignment Lerrokatzea { get; set; } = StringAlignment.Near;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool LerroAnitz { get; set; }
 
         /// <summary>Aurrean marrazten den ikonoa (Segoe MDL2), aukerakoa.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string? Ikonoa { get; set; }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public float Tamaina
         {
             get => _tamaina;
             set { _tamaina = value; Invalidate(); }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Testua
         {
             get => _testua;

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace TPV.Modeloak
+namespace TPV.DTO
 {
     /// <summary>APIaren Dtos/LoginDto.cs-ren ispilua. TPVan pasahitza langilearen PIN-a da.</summary>
     public class LoginDto

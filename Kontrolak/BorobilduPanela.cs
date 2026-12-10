@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -16,9 +17,13 @@ namespace TPV.Kontrolak
                      ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color Betegarria { get => _betegarria; set { _betegarria = value; Invalidate(); } }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color ErtzKolorea { get => _ertzKolorea; set { _ertzKolorea = value; Invalidate(); } }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public float ErtzLodiera { get => _ertzLodiera; set { _ertzLodiera = value; Invalidate(); } }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public float Erradioa { get => _erradioa; set { _erradioa = value; Invalidate(); } }
 
         protected override void OnPaintBackground(PaintEventArgs e)

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -17,12 +18,14 @@ namespace TPV.Kontrolak
 
         public const int Luzera = 4;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public int Beteak
         {
             get => _beteak;
             set { _beteak = Math.Clamp(value, 0, Luzera); Invalidate(); }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public PuntuModua Modua
         {
             get => _modua;

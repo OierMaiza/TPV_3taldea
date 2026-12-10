@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -7,7 +8,9 @@ namespace TPV.Kontrolak
     {
         private Font? _inizial, _izen, _azpi;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Izena { get; set; } = string.Empty;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Azpititulua { get; set; } = "Sartu zure 4 digituko PIN-a";
 
         public void Ezarri(string izena, string azpititulua)

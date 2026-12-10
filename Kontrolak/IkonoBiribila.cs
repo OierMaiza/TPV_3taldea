@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -7,8 +8,11 @@ namespace TPV.Kontrolak
     {
         private Font? _letra;
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Ikonoa { get; set; } = Letrak.IkAtzera;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color Betegarria { get; set; } = Koloreak.Oloa;
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color IkonoKolorea { get; set; } = Koloreak.Kanela;
 
         protected override void Marraztu(Graphics g)

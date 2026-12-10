@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -12,10 +13,13 @@ namespace TPV.Kontrolak
         private Font? _izena, _azpia;
 
         /// <summary>Zirkuluaren kolorea.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color Kolorea { get; set; } = Koloreak.Espresso;
         /// <summary>Zirkulu barruko "Kikara" testuaren kolorea.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color IkonoKolorea { get; set; } = Koloreak.Krema;
         /// <summary>"kafetegia" testuaren kolorea.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color AzpiKolorea { get; set; } = Koloreak.Espresso;
 
         public LogoKontrola()

@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -29,21 +30,30 @@ namespace TPV.Kontrolak
             Estiloa = BotoiEstiloa.Nagusia;
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string Testua
         {
             get => _testua;
             set { _testua = value ?? string.Empty; AccessibleName = _testua; Invalidate(); }
         }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public string? Ikonoa { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color Betegarria { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color BetegarriSakatua { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color TestuKolorea { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color TestuSakatua { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color? ErtzKolorea { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public Color? ErtzSakatua { get; set; }
 
         /// <summary>Gidako mota bat aplikatzen du (koloreak). Ondoren kolore bakoitza eskuz alda daiteke.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public BotoiEstiloa Estiloa
         {
             get => _estiloa;
@@ -76,6 +86,7 @@ namespace TPV.Kontrolak
         /// Aukeratutako egoera (adib. fitxaketa modua aktibo dagoenean). Gidaren arabera kolorea ez doa bakarrik:
         /// sakatutako koloreaz gain, ✓ ikonoa erakusten da botoiaren ikonoaren ordez.
         /// </summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Aktibo
         {
             get => _aktibo;

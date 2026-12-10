@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 using TPV.Modeloak;
 
@@ -17,6 +18,7 @@ namespace TPV.Kontrolak
 
         public LangileaDto Langilea { get; }
 
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Hautatua
         {
             get => _hautatua;

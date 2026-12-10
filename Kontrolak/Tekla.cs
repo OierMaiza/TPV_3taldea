@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using TPV.Diseinua;
 
 namespace TPV.Kontrolak
@@ -34,6 +35,7 @@ namespace TPV.Kontrolak
         public string Balioa { get; }
 
         /// <summary>OK teklan: APIaren erantzunaren zain.</summary>
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         public bool Kargatzen
         {
             get => _kargatzen;
