@@ -1,3 +1,5 @@
+using TPV.DTO;
+
 namespace TPV.Modeloak
 {
     public enum LoginEgoera

@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace TPV.Modeloak
+namespace TPV.DTO
 {
     /// <summary>APIaren Dtos/LangileaDto.cs-ren ispilua.</summary>
     public class LangileaDto

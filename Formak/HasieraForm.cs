@@ -1,21 +1,15 @@
 using TPV.Diseinua;
 using TPV.Kontrolak;
 using TPV.Zerbitzuak;
-using Timer = System.Windows.Forms.Timer;
 
 namespace TPV.Formak
 {
     /// <summary>
     /// BEHIN-BEHINEKOA: loginaren ondoren irekitzen den pantaila, logina probatzeko.
     /// Hurrengo pausoan Figmako "Hasiera" (mahaien planoa) hemen egingo da.
-    /// 2,5 minutu ezer ukitu gabe → saioa automatikoki ixten da eta logina itzultzen da.
     /// </summary>
     public class HasieraForm : Form
     {
-        private static readonly TimeSpan BlokeoDenbora = TimeSpan.FromSeconds(150);
-
-        private readonly Timer _jarduera = new() { Interval = 5000 };
-
         private readonly Panel _goikoBarra = new() { BackColor = Koloreak.Espresso };
         private readonly LogoKontrola _logo = new()
         {
@@ -53,11 +47,6 @@ namespace TPV.Formak
             Controls.AddRange(new Control[] { _goikoBarra, _ongiEtorri, _oharra });
 
             _saioaItxi.Click += (_, _) => Close();
-            _jarduera.Tick += (_, _) =>
-            {
-                if (Jarduera.GeldirikDenbora() > BlokeoDenbora) Close();
-            };
-            _jarduera.Start();
         }
 
         protected override void OnResize(EventArgs e)
@@ -88,18 +77,6 @@ namespace TPV.Formak
             _oharra.Bounds = new Rectangle(pad * 2, H / 2 + (int)(10 * s), W - 4 * pad, (int)(80 * s));
             _oharra.Tamaina = 22f * s;
             Invalidate(true);
-        }
-
-        protected override void OnFormClosed(FormClosedEventArgs e)
-        {
-            _jarduera.Stop();
-            base.OnFormClosed(e);
-        }
-
-        protected override void Dispose(bool disposing)
-        {
-            if (disposing) _jarduera.Dispose();
-            base.Dispose(disposing);
         }
     }
 }

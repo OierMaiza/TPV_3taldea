@@ -1,3 +1,4 @@
+using TPV.DTO;
 using TPV.Modeloak;
 
 namespace TPV.Zerbitzuak

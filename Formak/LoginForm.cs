@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Media;
 using TPV.Diseinua;
+using TPV.DTO;
 using TPV.Kontrolak;
 using TPV.Modeloak;
 using TPV.Zerbitzuak;
@@ -21,8 +22,6 @@ namespace TPV.Formak
 
         private static readonly string[] Egunak = { "Igandea", "Astelehena", "Asteartea", "Asteazkena", "Osteguna", "Ostirala", "Larunbata" };
         private static readonly string[] Hilabeteak = { "urtarrilak", "otsailak", "martxoak", "apirilak", "maiatzak", "ekainak", "uztailak", "abuztuak", "irailak", "urriak", "azaroak", "abenduak" };
-
-        private static readonly TimeSpan GeldirikMuga = TimeSpan.FromSeconds(60);
 
         private readonly ApiBezeroa _api = new();
         private readonly List<LangileTxartela> _txartelak = new();
@@ -433,10 +432,6 @@ namespace TPV.Formak
             var orain = DateTime.Now;
             string testua = $"{Egunak[(int)orain.DayOfWeek]}, {Hilabeteak[orain.Month - 1]} {orain.Day} · {orain:H:mm}";
             if (_data.Testua != testua) _data.Testua = testua;
-
-            // Inork ezer ukitzen ez badu, hautaketa garbitzen da (beste langile batek ez dezan aurrekoaren saioa erabili)
-            if (Visible && _egoera is Egoera.Pin or Egoera.Blokeatuta && !_kargatzen && Jarduera.GeldirikDenbora() > GeldirikMuga)
-                Berrezarri();
         }
 
         // ───────────────────────── Responsive diseinua ─────────────────────────

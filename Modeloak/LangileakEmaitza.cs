@@ -1,3 +1,5 @@
+using TPV.DTO;
+
 namespace TPV.Modeloak
 {
     /// <summary>GET api/langileak deiaren emaitza: zerrenda edo errore-mezua.</summary>
