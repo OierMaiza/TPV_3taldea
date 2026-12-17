@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using TPV.Diseinua;
 using TPV.Modeloak;
+using TPV.DTO;
 
 namespace TPV.Kontrolak
 {
